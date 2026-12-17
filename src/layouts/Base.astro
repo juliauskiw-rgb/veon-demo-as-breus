@@ -4,6 +4,8 @@ import "../styles/fonts.css";
 import "../styles/tokens.css";
 import "../styles/global.css";
 import "../styles/site.css";
+import geoFont from "../fonts/geologica-cyrillic-wght-normal.woff2?url";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL.slice(0, -1) : import.meta.env.BASE_URL;
 
 interface Props { lang: string; title: string; description: string; canonical?: string; }
 const { lang, title, description, canonical } = Astro.props;
@@ -23,8 +25,8 @@ const { lang, title, description, canonical } = Astro.props;
     <meta property="og:locale" content="uk_UA" />
     <meta name="theme-color" content="#1E2023" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={B + "/favicon.svg"} type="image/svg+xml" />
+    <link rel="preload" href={geoFont} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <style is:global>html { overflow-x: clip; } body { overflow-x: clip; }</style>
   </head>
