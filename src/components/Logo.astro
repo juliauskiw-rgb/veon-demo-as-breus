@@ -1,0 +1,9 @@
+---
+// Client logo: asbreus-logo.svg mark + BREUS.svg wordmark (symbols in LogoSprite.astro).
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<span class:list={["logo", cls]}>
+  <svg class="logo__mark" width="34" height="32" aria-hidden="true" focusable="false"><use href="#logo-mark" /></svg>
+  <svg class="logo__word" width="112" height="38" aria-hidden="true" focusable="false"><use href="#logo-word" /></svg>
+</span>

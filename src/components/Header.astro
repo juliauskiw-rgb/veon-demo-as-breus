@@ -1,0 +1,40 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, nav } from "../data/site";
+---
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Breus Oleksii — на початок сторінки"><Logo /></a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul role="list">
+        {nav.map((n) => <li><a class="site-nav__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={contacts.phoneHref} data-rec="S-R006">{contacts.phoneText}</a>
+      <a class="btn btn--dark site-header__call" href={contacts.phoneHref}>Подзвонити</a>
+      <FutureLink note="Розділ у розробці" class="site-header__lang future-link--end">EN</FutureLink>
+      <a class="icon-btn site-header__tel" href={contacts.phoneHref} aria-label={`Подзвонити ${contacts.phoneText}`} data-rec="S-R006"><Icon name="phone" size={22} /></a>
+      <button class="icon-btn site-header__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню">
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+  <div class="menu on-dark" id="menu" hidden>
+    <div class="container menu__inner">
+      <button class="icon-btn menu__close" type="button" aria-label="Закрити меню"><Icon name="close" size={24} /></button>
+      <nav aria-label="Меню">
+        <ul role="list" class="menu__list">
+          {nav.map((n) => <li><a class="menu__link" href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <ul role="list" class="menu__contacts">
+        <li><a href={contacts.phoneHref}>{contacts.phoneText}</a></li>
+        <li><a href={contacts.whatsapp} rel="noopener">WhatsApp</a></li>
+        <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+      </ul>
+    </div>
+  </div>
+</header>

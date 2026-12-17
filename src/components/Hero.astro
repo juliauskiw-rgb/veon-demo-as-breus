@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import Picture from "./Picture.astro";
+import { contacts, registry } from "../data/site";
+const H1 = "Проєктуємо приватні заміські будинки в Києві — від ескізу до нагляду";
+---
+<Section id="top" class="hero on-dark" rec="S-R002,S-R004,S-R006,S-R009,W-SEO-R002">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1>{H1}</h1>
+      <p class="hero__sub">Архітектура, інтер’єр, конструкції, інженерні мережі та нагляд — одна команда з 2006 року</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href={contacts.phoneHref}>Подзвонити</a>
+        <a class="btn btn--outline" href={contacts.whatsapp} rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <figure class="hero__media">
+      <div class="hero__frame" data-registry-frame>
+        {registry.map((r, i) => (
+          <Picture img={r.img} sizes="(min-width: 1024px) 38vw, (min-width: 768px) 70vw, 100vw" eager={i === 0}
+            class={i === 0 ? "is-current" : undefined} />
+        ))}
+      </div>
+      <figcaption class="hero__caption"><span data-registry-caption>{registry[0].name}</span><span data-registry-type>{registry[0].type}</span></figcaption>
+    </figure>
+    <ul class="registry" role="list" aria-label="Об’єкти бюро">
+      {registry.map((r, i) => (
+        <li class="registry__item">
+          <a class:list={["registry__link", { "is-current": i === 0 }]} href={r.target} data-key={i}>
+            <span class="registry__name">{r.name}</span>
+            <span class="registry__type">{r.type}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

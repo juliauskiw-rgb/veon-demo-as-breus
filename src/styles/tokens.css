@@ -1,0 +1,66 @@
+/* Hallmark · shape: registry of named houses + stage line · genre: modern-minimal · theme: custom · job: hire · idea: "Реєстр будинків бюро: великі назви-номери об'єктів Breus перемикають фото, шлях від ескізу до нагляду — одна лінія з цінами" · vibe: "креслярська точність, графіт і бетон, тиша"
+ * paper: #E4E5E3 · accent: #DEAA63 · display: Geologica · body: IBM Plex Sans · hero: графітове поле, H1 + кнопки + реєстр назв ліворуч, фото 4:5 праворуч, шапка окремо над полем · nav: липка бетонна шапка, 5 якорів + телефон + «Подзвонити»; 390 — бургер на графіті + нижня панель · footer: графітове продовження контактів, логотип, соцмережі · imagery: client photos · signature: реєстр назв будинків, що перемикає фото, і стадійна лінія з цінами
+ * axes: concrete/geometric-sans/gold · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the client's photos are renders 2200–3000 px wide; cropped to 4:5/3:2 and served as WebP srcset, no overlays */
+/* Hallmark · waive 77 · «Публікації проєктів» is one compact row (91% wide) · concept §5 п.6: a single line of outlet names without logos; the client has no other material to give it mass */
+/* Client design tokens — only from design/concept.md (veon-concept: colors, fonts; §8 «Дизайн-система для FULL»). */
+:root {
+  /* colour (veon-concept.colors) */
+  --color-bg: #E4E5E3;
+  --color-surface: #F6F6F5;
+  --color-dark: #1E2023;
+  --color-text: #1E2023;
+  --color-text-muted: #55595E;
+  --color-text-on-dark: #E4E5E3;
+  --color-text-muted-on-dark: #A7ABAF;
+  --color-accent: #DEAA63;
+  --color-accent-ink: #7E5A1E;
+  --color-border: #B9BCBE;
+  --color-border-ui: #6F7378;
+  --color-focus-light: #1E2023;
+  --color-focus-dark: #DEAA63;
+  --color-surface-on-dark: #F6F6F5;
+
+  /* type: Geologica (display) + IBM Plex Sans (body), scale 1.25 from 17px */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Plex Fallback", system-ui, sans-serif;
+  --fs-xs: 0.875rem;   /* 14 */
+  --fs-base: 1.0625rem; /* 17 */
+  --fs-md: 1.3125rem;  /* 21 */
+  --fs-lg: 1.6875rem;  /* 27 */
+  --fs-xl: 2.0625rem;  /* 33 */
+  --fs-2xl: 2.625rem;  /* 42 */
+  --fs-3xl: 3.25rem;   /* 52 */
+  --fs-4xl: 4.125rem;  /* 66 */
+  --fs-h1: clamp(2.25rem, 1.45rem + 3.2vw, 4.125rem); /* 36 → 66 */
+  --fs-h2: clamp(2.0625rem, 1.7rem + 1.4vw, 3.25rem); /* 33 → 52 */
+  --fs-registry: clamp(1.6875rem, 1.1rem + 1.6vw, 2.625rem); /* 27 → 42 */
+  --lh-tight: 1.06;
+  --lh-head: 1.1;
+  --lh-body: 1.6;
+
+  /* space 4/8 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section-y: var(--s-8);
+  --gutter: 20px;
+  --container: 1344px;
+  --space: var(--gutter);
+  --header-h: 64px;
+  --tap: 52px;
+
+  /* shape */
+  --radius: 2px;
+  --line: 1px;
+  --line-ui: 1.5px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 200ms;
+  --dur-swap: 220ms;
+  --dur: 500ms;
+  --dur-draw: 900ms;
+  --dur-logo: 1200ms;
+}
+@media (min-width: 768px) { :root { --gutter: 32px; --section-y: var(--s-9); } }
+@media (min-width: 1024px) { :root { --gutter: 48px; --section-y: var(--s-10); } }
